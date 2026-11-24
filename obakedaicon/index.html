@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <meta content="width=device-width,initial-scale=1" name="viewport">
+        <title>
+            オバケ大根 | ObakeDaicon
+        </title>
+
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+
+        <title>オバケ大根 | Windows向けデスクトップマスコット</title>
+
+        <meta name="description"
+              content="オバケ大根は、Windows 11のデスクトップを自由に歩き回る小さなデスクトップマスコットです。歩いたり、浮かんだり、眠ったり。最大8体まで表示できる無料のデスクトップアクセサリーです。">
+
+        <!-- 正規URL -->
+        <link rel="canonical" href="https://hanagi-works.github.io/obakedaicon/">
+
+        <!-- OGP -->
+        <meta property="og:type" content="website">
+        <meta property="og:site_name" content="オバケ大根">
+        <meta property="og:title" content="オバケ大根 | Windows向けデスクトップマスコット">
+        <meta property="og:description"
+              content="あなたのデスクトップに、ちょっと不思議な同居人。歩いたり、浮かんだり、眠ったりする無料のデスクトップマスコットです。">
+        <meta property="og:url" content="https://hanagi-works.github.io/obakedaicon/">
+        <meta property="og:image" content="https://hanagi-works.github.io/obakedaicon/media/ogp.png">
+        <meta property="og:locale" content="ja_JP">
+
+        <!-- XなどのSNS -->
+        <meta name="twitter:card" content="summary_large_image">
+
+        <style>
+            * {
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            margin: 0;
+            background: #f9f8ef;
+            color: #253d32;
+            font-family: "Yu Gothic",Meiryo,sans-serif;
+            line-height: 1.85;
+        }
+        header,section,footer {
+            max-width: 1120px;
+            margin: auto;
+            padding: 32px;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+        a {
+            color: inherit;
+        }
+        nav {
+            display: flex;
+            gap: 24px;
+            font-size: 14px;
+        }
+        .brand {
+            font-weight: 900;
+            letter-spacing: .08em;
+        }
+        .hero {
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 40px;
+            align-items: center;
+            padding-top: 70px;
+            padding-bottom: 90px;
+        }
+        .eyebrow {
+            font: bold 12px monospace;
+            letter-spacing: .18em;
+            color: #527c56;
+        }
+        h1 {
+            font-size: clamp(20px, 3.35vw, 44px);
+            line-height: 1.35;
+            letter-spacing: -.05em;
+            margin: 16px 0;
+        }
+        .hero h1 span {
+            display: block;
+            white-space: nowrap;
+        }
+        .creator-credit {
+            font-size: 13px;
+            color: #627563;
+            letter-spacing: 0.06em;
+            margin: 8px 0 20px;
+        }
+        h2 {
+            font-size: 32px;
+            line-height: 1.4;
+            margin: 12px 0 24px;
+        }
+        p {
+            margin: 8px 0 20px;
+        }
+        .btn {
+            display: inline-block;
+            background: #294b38;
+            color: white;
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            border: 0;
+            cursor: pointer;
+        }
+        .demo {
+            background: #dce8d3;
+            border: 2px solid #294b38;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 8px 8px 0 #294b38;
+            position: relative;
+            height: 340px;
+        }
+        .bar {
+            background: #294b38;
+            color: white;
+            padding: 8px 16px;
+            font: 12px monospace;
+        }
+        .window {
+            position: absolute;
+            top: 85px;
+            left: 12%;
+            width: 72%;
+            height: 165px;
+            background: #fffdf5;
+            border: 2px solid #7e9c78;
+            border-radius: 7px;
+        }
+        .window:before {
+            content: "● ● ●";
+            display: block;
+            background: #edf1e6;
+            padding: 4px 10px;
+            color: #7e9c78;
+            font-size: 11px;
+        }
+        .lines {
+            padding: 20px;
+            color: #81927f;
+            font: 13px monospace;
+        }
+        .mascot {
+            position: absolute;
+            width: 128px;
+            height: 128px;
+            image-rendering: pixelated;
+            top: 0;
+            left: 20%;
+            animation: roam 6s ease-in-out infinite alternate;
+        }
+        .demo:hover .mascot {
+            animation-play-state: paused;
+        }
+        @keyframes roam {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(120%);
+            }
+        }
+        .taskbar {
+            position: absolute;
+            bottom: 0;
+            background: #b6c9ae;
+            width: 100%;
+            padding: 8px 16px;
+            font: 12px monospace;
+        }
+        .tag {
+            display: inline-block;
+            border: 1px solid #9bb397;
+            border-radius: 20px;
+            padding: 3px 12px;
+            font-size: 12px;
+            margin: 0 5px 12px 0;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3,1fr);
+            gap: 16px;
+        }
+        article {
+            background: #fffdf7;
+            border: 1px solid #d9dfd0;
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+        article img {
+            width: 128px;
+            height: 128px;
+            image-rendering: pixelated;
+        }
+        article h3 {
+            margin: 0;
+        }
+        article p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .band {
+            background: #e4ebdc;
+            border-radius: 18px;
+            padding: 40px;
+            margin-top: 40px;
+        }
+        .split {
+            display: grid;
+            grid-template-columns: 3fr 2fr;
+            gap: 32px;
+        }
+        dt {
+            font-weight: bold;
+        }
+        dd {
+            margin: 0 0 12px;
+        }
+        footer {
+            font-size: 12px;
+            color: #627563;
+            border-top: 1px solid #d9dfd0;
+            margin-top: 40px;
+        }
+        @media (max-width:700px) {
+            header,section,footer {
+                padding: 24px;
+            }
+            nav {
+                gap: 10px;
+                font-size: 12px;
+            }
+            .hero,.split {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: clamp(18px, 7vw, 44px);
+            }
+            .grid {
+                grid-template-columns: repeat(2,1fr);
+            }
+            article {
+                padding: 12px;
+            }
+            .demo {
+                height: 300px;
+            }
+        }
+        @media (prefers-reduced-motion:reduce) {
+            .mascot {
+                animation: none;
+            }
+        }
+        /* Fade demonstration */
+        .phase-fade {
+            animation: phase-fade 3s ease-in-out infinite;
+        }
+        @keyframes phase-fade {
+            0%, 30%, 100% {
+                opacity: 1;
+            }
+            70%, 85% {
+                opacity: 0;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .phase-fade {
+                animation: none;
+            }
+        }
+        .booth-btn {
+            background: #c83b42;
+        }
+        .booth-btn:hover {
+            background: #a92e35;
+        }
+        .works-card {
+            background: #fff;
+            border: 1px solid #dce8d3;
+            border-radius: 16px;
+            padding: 28px;
+        }
+        .works-card h3 {
+            font-size: 28px;
+            margin: 8px 0;
+        }
+        </style>
+    </head>
+    <body>
+        <header>
+            <div class="brand">
+                オバケ大根
+                <span style="font:11px monospace;display:block">
+                    OBAKE DAICON
+                </span>
+            </div>
+            <nav>
+                <a href="#about">
+                    紹介
+                </a>
+                <a href="#actions">
+                    動作
+                </a>
+                <a href="#start">
+                    はじめ方
+                </a>
+            </nav>
+        </header>
+        <main>
+            <section class="hero">
+                <div>
+                    <div class="eyebrow">
+                        DESKTOP MASCOT / WINDOWS 11
+                    </div>
+                    <h1>
+                        <span>あなたのデスクトップに、</span>
+                        <span>ちょっと不思議な</span>
+                        <span>同居人。</span>
+                    </h1>
+                    <div class="creator-credit">Created by Hanagi</div>
+                    <p>
+                        歩いたり、浮かんだり、眠ったり。
+                        <br>
+                        オバケ大根は、あなたの画面を気ままに遊び回る小さなデスクトップマスコットです。
+                    </p>
+                    <span class="tag">
+                        Windows 11
+                    </span>
+                    <span class="tag">
+                        インストール不要
+                    </span>
+                    <br>
+                    <a class="btn" href="#start">
+                        はじめ方を見る
+                    </a>
+                </div>
+                <div class="demo">
+                    <div class="bar">
+                        ▣ DESKTOP / animation preview
+                    </div>
+                    <div class="window">
+                        <div class="lines">
+                            Hello, desktop.
+                            <br>
+                            今日も、のんびり。
+                            <br>
+                            ________________
+                        </div>
+                    </div>
+                    <img alt="歩くオバケ大根" class="mascot" src="data:image/gif;base64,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">
+                    <div class="taskbar">
+                        &plusb;　　▣　　&sung;
+                    </div>
+                </div>
+            </section>
+            <section id="about">
+                <div class="eyebrow">
+                    01 / ABOUT
+                </div>
+                <h2>
+                    いつもの画面が、遊び場になる。
+                </h2>
+                <p>
+                    白い体に緑の葉。無表情なのに、どこか愛嬌のあるレトロなドット絵のオバケ。ウィンドウの上を歩いたり、縁によじ登ったり、自分のペースで行動します。
+                </p>
+                <div class="split">
+                    <article>
+                        <h3>
+                            操作しなくても楽しめる
+                        </h3>
+                        <p>
+                            起動するだけで自律行動。最大8体まで、それぞれ自由に動きます。
+                        </p>
+                    </article>
+                    <article>
+                        <h3>
+                            ちょっと便利な相棒
+                        </h3>
+                        <p>
+                            右クリックメニューから操作でき、アラーム機能も備えています。
+                        </p>
+                    </article>
+                </div>
+            </section>
+            <section id="actions">
+                <div class="eyebrow">
+                    02 / ACTIONS
+                </div>
+                <h2>
+                    今日は、どんな動きをする？
+                </h2>
+                <div class="grid">
+                    <article>
+                        <img alt="おさんぽ" src="data:image/gif;base64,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">
+                        <h3>
+                            おさんぽ
+                        </h3>
+                        <p>
+                            デスクトップを気ままに歩き回る。
+                        </p>
+                    </article>
+                    <article>
+                        <img alt="ふわふわ" src="data:image/gif;base64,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">
+                        <h3>
+                            ふわふわ
+                        </h3>
+                        <p>
+                            オバケらしく、空中を漂う。
+                        </p>
+                    </article>
+                    <article>
+                        <img alt="おひるね" src="data:image/gif;base64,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">
+                        <h3>
+                            おひるね
+                        </h3>
+                        <p>
+                            疲れたら、その場でひと休み。
+                        </p>
+                    </article>
+                    <article>
+                        <img alt="よじ登り" src="data:image/gif;base64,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">
+                        <h3>
+                            よじ登り
+                        </h3>
+                        <p>
+                            ウィンドウの縁も遊び場に。
+                        </p>
+                    </article>
+                    <article class="phase-card">
+                        <img alt="透明化" class="phase-fade" src="data:image/gif;base64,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">
+                        <h3>
+                            透明化
+                        </h3>
+                        <p>
+                            すーっと姿を消して、何事もなかったかのように現れる。オバケならではの特技。
+                        </p>
+                    </article>
+                    <article>
+                        <img alt="分身" src="data:image/gif;base64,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">
+                        <h3>
+                            分身
+                        </h3>
+                        <p>
+                            いつの間にか、もう一体？
+                        </p>
+                    </article>
+                </div>
+                <p style="font-size:12px;margin-top:16px">
+                    ※ 実際のキャラクター素材を使用したアニメーション見本です。
+                </p>
+            </section>
+            <section id="start">
+                <div class="band">
+                    <div class="eyebrow">
+                        03 / GET STARTED
+                    </div>
+                    <h2>
+                        オバケ大根を迎えよう。
+                    </h2>
+                    <div class="split">
+                        <div>
+                            <p>
+                                配布ZIPを展開し、実行ファイルを起動するだけ。終了するときはキャラクターまたはタスクトレイの右クリックメニューから。
+                            </p>
+                            <p>
+                                無料でダウンロードできます。
+                            </p>
+                            <p>
+                                <a class="btn booth-btn" href="https://hanagi-works.booth.pm/items/9281276" target="_blank" rel="noopener noreferrer">
+                                    BOOTHで無料ダウンロード ↗
+                                </a>
+                            </p>
+                            <p>
+                                気に入っていただけましたら、BOOTHの「金額を上乗せして応援」機能で応援していただけるとうれしいです。もちろん、無料で楽しんでいただくだけでも大歓迎です！
+                            </p>
+                        </div>
+                        <dl>
+                            <dt>
+                                対応OS
+                            </dt>
+                            <dd>
+                                Windows 11
+                            </dd>
+                            <dt>
+                                動作環境
+                            </dt>
+                            <dd>
+                                .NET Framework 4.7.2
+                            </dd>
+                            <dt>
+                                インストール・管理者権限
+                            </dt>
+                            <dd>
+                                不要
+                            </dd>
+                            <dt>
+                                ネットワーク通信
+                            </dt>
+                            <dd>
+                                なし
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+            </section>
+            <section id="works">
+                <div class="eyebrow">
+                    04 / HANAGI WORKS
+                </div>
+                <h2>もうひとつの作品。</h2>
+                <article class="works-card">
+                    <div class="eyebrow">WINDOWS APPLICATION LAUNCHER</div>
+                    <h3>ManaRing</h3>
+                    <p>
+                        マウスカーソルを中心に展開するリング型ランチャー<br>
+                        美しいアニメーションと直感的な操作で、アプリやフォルダーへ素早くアクセス
+                    </p>
+                    <a class="btn" href="https://hanagi-works.github.io/manaring/" target="_blank" rel="noopener noreferrer">
+                        ManaRingの紹介を見る ↗
+                    </a>
+                </article>
+            </section>
+        </main>
+        <footer>
+            ObakeDaicon / オバケ大根　&mdash; Windows desktop mascot<br>
+            Created by Hanagi<br>
+            &copy; 2026 Hanagi. All rights reserved.
+        </footer>
+    </body>
+</html>

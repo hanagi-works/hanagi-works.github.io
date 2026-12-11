@@ -288,6 +288,17 @@
         .booth-btn:hover {
             background: #a92e35;
         }
+        .store-btn {
+            background: #0067b8;
+        }
+        .store-btn:hover {
+            background: #005a9e;
+        }
+        .download-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
         .works-card {
             background: #fff;
             border: 1px solid #dce8d3;
@@ -341,7 +352,7 @@
                         Windows 11
                     </span>
                     <span class="tag">
-                        インストール不要
+                        インストール不要（BOOTH版）
                     </span>
                     <br>
                     <a class="btn" href="#start">
@@ -474,12 +485,14 @@
                     <div class="split">
                         <div>
                             <p>
-                                配布ZIPを展開し、実行ファイルを起動するだけ。終了するときはキャラクターまたはタスクトレイの右クリックメニューから。
+                                Microsoft Store または BOOTH から無料で入手できます。
+                                BOOTH版は、配布ZIPを展開し、実行ファイルを起動するだけ。
+                                終了するときはキャラクターまたはタスクトレイの右クリックメニューから。
                             </p>
-                            <p>
-                                無料でダウンロードできます。
-                            </p>
-                            <p>
+                            <p class="download-buttons">
+                                <a class="btn store-btn" href="https://apps.microsoft.com/detail/9NJ5QN5CKXGM" target="_blank" rel="noopener noreferrer">
+                                    Microsoft Storeで入手 ↗
+                                </a>
                                 <a class="btn booth-btn" href="https://hanagi-works.booth.pm/items/9281276" target="_blank" rel="noopener noreferrer">
                                     BOOTHで無料ダウンロード ↗
                                 </a>
@@ -505,7 +518,7 @@
                                 インストール・管理者権限
                             </dt>
                             <dd>
-                                不要
+                                不要（BOOTH版）
                             </dd>
                             <dt>
                                 ネットワーク通信
